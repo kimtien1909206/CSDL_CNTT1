@@ -1,18 +1,7 @@
--- order_id → int → primary key, auto_increment → mã đơn hàng, không trùng
--- order_date → date → default current_date → nếu không nhập thì tự lấy ngày hiện tại
--- total_amount → decimal(10,2) → not null → lưu tổng tiền, bắt buộc nhập
--- customer_id → int → not null, foreign key → liên kết với bảng customers  
-create database shop_db;
-use shop_db;
-create table customers (
-    customer_id int auto_increment primary key,
-    customer_name varchar(100) not null
-);
-create table orders (
-    order_id int auto_increment primary key,
-    order_date date,
-    total_amount decimal(10,2) not null,
-    customer_id int not null,
-    foreign key (customer_id)
-    references customers(customer_id)
-);
+-- giải pháp 1: sửa trực tiếp → nhanh, đơn giản
+-- giải pháp 2: tạo cột mới → an toàn hơn, nhiều bước
+-- giải pháp 1: modify column → ưu điểm: nhanh, đơn giản, ít code → nhược điểm: có thể khóa bảng lâu với 2 triệu bản ghi
+-- giải pháp 2: add column mới → ưu điểm: an toàn hơn, giảm rủi ro khi thay đổi dữ liệu → nhược điểm: nhiều bước, tốn thời gian và dung lượng lưu trữ
+-- câu lệnh SQL (DDL) duy nhất mà bạn chọn để giải quyết dứt điểm vấn đề này mà không làm sập ứng dụng.
+alter table users
+modify column phone varchar(15);
